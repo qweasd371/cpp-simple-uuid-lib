@@ -5,18 +5,48 @@
 #include <random>
 #include <ostream>
 #include <algorithm>
+#include <array>
 
 namespace uuid_lib {
     constexpr char hex[16]{'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
 
-    struct uuid_data {
+    class uuid_data {
+    private:
+        std::array<char, 32> data{};
+    public:
         uuid_data() = default;
 
-        explicit uuid_data(const char data[32]) {
-            std::copy(data, data+32, this->data);
+        uuid_data(const std::array<char, 32>& data) {
+            this->data = data;
         }
 
-        char *data = new char[32];
+        uuid_data(const uuid_data& other) {
+            data = other.get_raw_data();
+        }
+
+        uuid_data& operator=(const uuid_data& other) {
+            if (this != &other) {
+                data = other.get_raw_data();
+            }
+            return *this;
+        }
+
+        uuid_data& operator=(uuid_data&& other) noexcept {
+            if (this != &other) {
+                data = other.get_raw_data();
+                other.reset();
+            }
+            return *this;
+        }
+
+        [[nodiscard]] std::array<char, 32> get_raw_data() const {
+            return data;
+        }
+
+        void reset() {
+            data = std::array<char, 32>();
+        }
+
         [[nodiscard]] std::string get_string(const char sep = '-') const {
             std::string result;
             for (unsigned char i = 0; i < 32; i++) {
@@ -36,10 +66,6 @@ namespace uuid_lib {
             stream << object.get_string();
             return stream;
         }
-
-        ~uuid_data() {
-            delete[] data;
-        }
     };
 
     class uuid_generator {
@@ -50,7 +76,7 @@ namespace uuid_lib {
     public:
         uuid_generator() = default;
         [[nodiscard]] uuid_data generate_v4() const {
-            char data[32]{};
+            std::array<char, 32> data{};
             for (unsigned char index = 0; index < 32; index++) {
                 if (index == 12) {
                     data[index] = '4';
