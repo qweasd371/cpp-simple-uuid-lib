@@ -2,9 +2,11 @@
 
 A lightweight C++ library for generating and working with UUID v4 identifiers.
 
+This file was created by ChatGPT because my English isn't very good, but no AI was used in the library itself.
+
 ## Features
 
-- **UUID v4 generation** — generates randomly based UUIDs.
+- **UUID v4 generation** - generates randomly based UUIDs.
 - **Simple API** — easy-to-use classes and methods.
 - **Custom separators** — choose the separator used when converting UUIDs to strings.
 - **Stream support** — print UUIDs directly using `std::cout`.
