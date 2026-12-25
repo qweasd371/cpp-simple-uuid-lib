@@ -19,13 +19,11 @@ This file was created by ChatGPT because my English isn't very good, but no AI w
 
 ## Installation
 
-Simply download or clone the repository and include `include/uuidlib.hpp` with `src/uuidlib.cpp` in your project.
+Simply download or clone the repository and include `include/uuidlib.hpp` with `src/uuidlib.cpp` and `third_party` folder in your project.
 
 ```bash
 git clone https://github.com/qweasd371/cpp-simple-uuid-lib.git
 ```
-
-Copy `include/uuidlib.hpp` and `src/uuidlib.cpp` into your project's include directory or add the repository directory to your compiler's include paths.
 
 ## Usage
 
@@ -33,7 +31,7 @@ Copy `include/uuidlib.hpp` and `src/uuidlib.cpp` into your project's include dir
 
 ```cpp
 #include <iostream>
-#include "uuidlib.hpp"
+#include <uuidlib.hpp>
 
 int main() {
     uuid_lib::uuid_generator generator;
@@ -44,40 +42,53 @@ int main() {
 
     return 0;
 }
-```
-Build:
 
-```bash
-clang++ main.cpp uuidlib.cpp -o main
 ```
-or with CMake:
+Build with CMake:
+
 in file CMakeLists.txt:
 
-```
+```CMake
 cmake_minimum_required(VERSION 3.10)
 project(test)
 
 set(CMAKE_CXX_STANDARD 17)
 
-include_directories(.)
+include_directories(
+        ${PROJECT_SOURCE_DIR}/include
+        ${PROJECT_SOURCE_DIR}/src
+        ${PROJECT_SOURCE_DIR}/third_party/csprng/
+)
 
-add_executable(test
-        main.cpp
-        uuidlib.cpp
+file(GLOB SRCS
+        "${PROJECT_SOURCE_DIR}/include/*"
+        "${PROJECT_SOURCE_DIR}/src/*"
+        "${PROJECT_SOURCE_DIR}/third_party/csprng/*"
+        "${PROJECT_SOURCE_DIR}/main.cpp"
+)
+
+add_executable(${PROJECT_NAME}
+    ${SRCS}
 )
 ```
 
+Or just use `main.cpp` with `CMakeLists.txt` in repository
+
+
 And then:
 ```bash 
-mkdir build
 cmake . -b build
+cd build
+make (or ninja) 
 ```
+
+The executable file will be in the "build" directory.
 
 
 Example output:
 
 ```text
-550e8400-e29b-41d4-a716-446655440000
+263b81c4-c355-4dea-a512-91ec1fc43906
 ```
 
 Each call to `generate_v4()` produces a new UUID v4 identifier.
@@ -109,7 +120,7 @@ std::cout << id.get_string(':') << std::endl;
 Example output:
 
 ```text
-550e8400:29b:41d4:a716:446655440000
+ecc97994:b6fe:4059:bd78:5099a96492c2
 ```
 
 ### Accessing raw UUID data
@@ -156,36 +167,13 @@ Represents a UUID identifier.
 
 The class also supports copy and move assignment.
 
-## UUID Format
-
-The library generates UUID v4 identifiers using 32 hexadecimal characters.
-
-The default string representation follows the standard UUID layout:
-
-```text
-xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx
-```
-
-Where:
-- `x` represents a hexadecimal digit.
-- `4` identifies the UUID version.
-- `y` represents the UUID variant bits.
-
-## Project Structure
-
-```text
-cpp-simple-uuid-lib/
-├── uuidlib.hpp
-├── uuidlib.cpp
-├── README.md
-└── LICENSE
-```
-
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
 
-You are free to use, modify, and distribute this library according to the license terms.
+Third-party components are distributed under their respective licenses.
+
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for details.
 
 ## Contributing
 

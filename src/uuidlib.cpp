@@ -1,4 +1,4 @@
-#include "../include/uuidlib.hpp"
+#include <uuidlib.hpp>
 
 uuid_lib::uuid_data::uuid_data(const std::array<char, 32>& data) {
     this->data = data;
@@ -51,7 +51,7 @@ std::ostream& uuid_lib::operator<<(std::ostream& stream, const uuid_lib::uuid_da
     return stream;
 }
 
-[[nodiscard]] uuid_lib::uuid_data uuid_lib::uuid_generator::generate_v4() const {
+[[nodiscard]] uuid_lib::uuid_data uuid_lib::uuid_generator::generate_v4() {
     std::array<char, 32> data{};
     for (unsigned char index = 0; index < 32; index++) {
         if (index == 12) {
@@ -66,3 +66,4 @@ std::ostream& uuid_lib::operator<<(std::ostream& stream, const uuid_lib::uuid_da
     }
     return {data};
 }
+

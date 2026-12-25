@@ -6,9 +6,13 @@
 #include <ostream>
 #include <algorithm>
 #include <array>
+#include <duthomhas/csprng.hpp>
 
 namespace uuid_lib {
     constexpr char hex[16]{'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
+
+    class uuid_data;
+    std::ostream& operator<<(std::ostream& stream, const uuid_data& object);
 
     class uuid_data {
     private:
@@ -37,12 +41,11 @@ namespace uuid_lib {
 
     class uuid_generator {
     private:
-        std::random_device rdm;
-        mutable std::mt19937 dct{rdm()};
-        mutable std::uniform_int_distribution<unsigned char> dist16{0, 15};
+        duthomhas::csprng dct;
+        std::uniform_int_distribution<unsigned char> dist16{0, 15};
     public:
         uuid_generator() = default;
-        [[nodiscard]] uuid_data generate_v4() const ;
+        [[nodiscard]] uuid_data generate_v4() ;
     };
 }
 
