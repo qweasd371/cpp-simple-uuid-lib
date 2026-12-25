@@ -1,4 +1,4 @@
-#include "uuidlib.hpp"
+#include "../include/uuidlib.hpp"
 
 uuid_lib::uuid_data::uuid_data(const std::array<char, 32>& data) {
     this->data = data;
