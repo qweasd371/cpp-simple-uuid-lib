@@ -19,13 +19,13 @@ This file was created by ChatGPT because my English isn't very good, but no AI w
 
 ## Installation
 
-Simply download or clone the repository and include `uuidlib.hpp` with `uuidlib.cpp` in your project.
+Simply download or clone the repository and include `include/uuidlib.hpp` with `src/uuidlib.cpp` in your project.
 
 ```bash
 git clone https://github.com/qweasd371/cpp-simple-uuid-lib.git
 ```
 
-Copy `uuidlib.hpp` and `uuidlib.cpp` into your project's include directory or add the repository directory to your compiler's include paths.
+Copy `include/uuidlib.hpp` and `src/uuidlib.cpp` into your project's include directory or add the repository directory to your compiler's include paths.
 
 ## Usage
 
@@ -44,7 +44,7 @@ int main() {
 
     return 0;
 }
-
+```
 Build:
 
 ```bash
