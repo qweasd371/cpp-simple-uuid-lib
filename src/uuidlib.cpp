@@ -1,6 +1,6 @@
 #include <uuidlib.hpp>
 
-uuid_lib::uuid_data::uuid_data(const std::array<char, 32>& data) {
+uuid_lib::uuid_data::uuid_data(const unsigned __int128 data) {
     this->data = data;
 }
 uuid_lib::uuid_data::uuid_data(const uuid_data& other) {
@@ -22,22 +22,24 @@ uuid_lib::uuid_data &uuid_lib::uuid_data::operator=(uuid_data &&other) noexcept 
     return *this;
 }
 
-[[nodiscard]] std::array<char, 32> uuid_lib::uuid_data::get_raw_data() const {
+[[nodiscard]] unsigned __int128 uuid_lib::uuid_data::get_raw_data() const {
     return data;
 }
 
 void uuid_lib::uuid_data::reset() {
-    data = std::array<char, 32>();
+    data = 0;
 }
 
 [[nodiscard]] std::string uuid_lib::uuid_data::get_string(const char sep) const {
     std::string result;
+    unsigned __int128 copy = data;
     for (unsigned char i = 0; i < 32; i++) {
         if (i == 8 || i == 12 || i == 16 || i == 20) {
             result.push_back(sep);
         }
 
-        result.push_back(data[i]);
+        result.push_back(hex[copy & 0b1111]);
+        copy >>= 4;
     }
     return result;
 }
@@ -52,16 +54,17 @@ std::ostream& uuid_lib::operator<<(std::ostream& stream, const uuid_lib::uuid_da
 }
 
 [[nodiscard]] uuid_lib::uuid_data uuid_lib::uuid_generator::generate_v4() {
-    std::array<char, 32> data{};
+    unsigned __int128 data = 0;
     for (unsigned char index = 0; index < 32; index++) {
+        data <<= 4;
         if (index == 12) {
-            data[index] = '4';
+            data += 4;
         }
         else if (index == 16) {
-            data[16] = hex[(dist16(dct) & 3) | 8];
+            data += (dist16(dct) & 3) | 8;
         }
         else {
-            data[index] = hex[dist16(dct)];
+            data += dist16(dct);
         }
     }
     return {data};

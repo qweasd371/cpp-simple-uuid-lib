@@ -5,7 +5,6 @@
 #include <random>
 #include <ostream>
 #include <algorithm>
-#include <array>
 #include <duthomhas/csprng.hpp>
 
 namespace uuid_lib {
@@ -16,11 +15,11 @@ namespace uuid_lib {
 
     class uuid_data {
     private:
-        std::array<char, 32> data{};
+        unsigned __int128 data = 0;
     public:
         uuid_data() = default;
 
-        uuid_data(const std::array<char, 32>& data);
+        uuid_data(const unsigned __int128 data);
 
         uuid_data(const uuid_data& other);
 
@@ -28,7 +27,7 @@ namespace uuid_lib {
 
         uuid_data& operator=(uuid_data&& other) noexcept;
 
-        [[nodiscard]] std::array<char, 32> get_raw_data() const;
+        [[nodiscard]] unsigned __int128 get_raw_data() const;
 
         void reset() ;
 
@@ -41,7 +40,7 @@ namespace uuid_lib {
 
     class uuid_generator {
     private:
-        duthomhas::csprng dct;
+        duthomhas::csprng dct{};
         std::uniform_int_distribution<unsigned char> dist16{0, 15};
     public:
         uuid_generator() = default;
