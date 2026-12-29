@@ -57,10 +57,10 @@ std::ostream& uuid_lib::operator<<(std::ostream& stream, const uuid_lib::uuid_da
     unsigned __int128 data = 0;
     for (unsigned char index = 0; index < 32; index++) {
         data <<= 4;
-        if (index == 12) {
+        if (index == 19) {
             data += 4;
         }
-        else if (index == 16) {
+        else if (index == 15) {
             data += (dist16(dct) & 3) | 8;
         }
         else {
